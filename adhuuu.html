@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Proposal for Adhuuu 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Sans MS', cursive, sans-serif;}
+body,html{width:100%;height:100%;overflow:hidden;background:linear-gradient(135deg,#ffe3e3,#ffd6f0);display:flex;justify-content:center;align-items:center;position:relative;transition: background 1s ease;}
+.heart{position:absolute;font-size:1.5em;animation:float 8s linear infinite;opacity:0.7;}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0.7;}50%{opacity:1;}100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}}
+.screen{position:absolute;width:90%;max-width:400px;text-align:center;padding:20px;border-radius:20px;background:rgba(255,255,255,0.7);backdrop-filter:blur(10px);box-shadow:0 0 20px rgba(255,192,203,0.5);transition:all 0.8s ease;}
+.hidden{display:none;}
+#loadingText{margin-bottom:20px;font-size:1.2em;color:#ff6f91;}
+#progressBar{width:100%;height:15px;background:#ffc0cb;border-radius:10px;overflow:hidden;}
+#progress{height:100%;width:0%;background:#ff69b4;border-radius:10px;transition:width 0.1s linear;}
+#countdown{font-size:2em;color:#ff3366;}
+#proposalMsg{font-size:1.3em;margin-bottom:20px;color:#ff1a75;transition: all 0.5s ease;}
+#character{font-size:2em;display:block;margin-bottom:20px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.btn{padding:10px 25px;margin:10px;font-size:1.2em;border:none;border-radius:15px;cursor:pointer;transition:all 0.3s ease;box-shadow:0 0 10px #ffb6c1;}
+#yesBtn{background:#ff69b4;color:white;animation:pulse 1.2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px #ff69b4;transform:scale(1);}50%{box-shadow:0 0 25px #ff1493;transform:scale(1.15);}}
+#noBtn{background:#ffb6c1;color:white;position:relative;}
+#romanticScreen{font-size:1.5em;color:#ff0055;line-height:1.5;opacity:0;transition:opacity 2s ease;}
+.typing{border-right:.1em solid #ff0055;white-space:nowrap;overflow:hidden;}
+.burst{position:absolute;top:50%;left:50%;pointer-events:none;}
+.romanticBg{animation:scaleBg 3s ease-in-out forwards;}
+@keyframes scaleBg{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+@media(max-width:480px){.screen{width:95%;padding:15px;}.btn{font-size:1em;padding:8px 18px;}#character{font-size:1.5em;}}
+</style>
+</head>
+<body>
+
+<div id="heartsContainer"></div>
+
+<div id="loadingScreen" class="screen">
+  <div id="loadingText">Loading something special for you...</div>
+  <div id="progressBar"><div id="progress"></div></div>
+</div>
+
+<div id="countdownScreen" class="screen hidden">
+  <div id="countdown">3</div>
+</div>
+
+<div id="proposalScreen" class="screen hidden">
+  <div id="proposalMsg">Will you be mine adhuuu, my better half, my one and only?</div>
+  <div id="character">🥺👉👈</div>
+  <button class="btn" id="yesBtn">YES</button>
+  <button class="btn" id="noBtn">NO</button>
+</div>
+
+<div id="romanticScreen" class="screen hidden romanticBg">
+  <div id="romanticText" class="typing"></div>
+  <div style="font-size:2em;margin-top:20px;">🥰💋</div>
+</div>
+
+<script>
+// Floating hearts
+function createHeart(){const heart=document.createElement('div');heart.className='heart';heart.style.left=Math.random()*100+'vw';heart.style.fontSize=(Math.random()*1.5+1)+'em';heart.innerText='💖';heart.style.animationDuration=(Math.random()*5+5)+'s';document.body.appendChild(heart);setTimeout(()=>heart.remove(),8000);}
+setInterval(createHeart,300);
+
+// Loading screen
+let progress=0;
+const progressBar=document.getElementById('progress');
+const loadingScreen=document.getElementById('loadingScreen');
+const countdownScreen=document.getElementById('countdownScreen');
+const countdown=document.getElementById('countdown');
+const loadingInterval=setInterval(()=>{progress+=Math.random()*2;if(progress>=100)progress=100;progressBar.style.width=progress+'%';if(progress>=100){clearInterval(loadingInterval);loadingScreen.classList.add('hidden');countdownScreen.classList.remove('hidden');startCountdown();}},50);
+function startCountdown(){let count=3;countdown.innerText=count;const interval=setInterval(()=>{count--;if(count>0)countdown.innerText=count;else{clearInterval(interval);countdownScreen.classList.add('hidden');document.getElementById('proposalScreen').classList.remove('hidden');}},1000);}
+
+// Buttons
+const yesBtn=document.getElementById('yesBtn');
+const noBtn=document.getElementById('noBtn');
+const proposalScreen=document.getElementById('proposalScreen');
+const romanticScreen=document.getElementById('romanticScreen');
+const romanticText=document.getElementById('romanticText');
+const messages=["Are you sure?","Think again","Don't do this 😭","Please? 🥺","Try YES 💖"];
+let yesSize=1;
+
+// NO button dodge - works on hover (desktop) or touch (mobile)
+function moveNoButton(){
+  const x=Math.random()*60-30;
+  const y=Math.random()*60-30;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+  proposalScreen.querySelector('#proposalMsg').innerText=messages[Math.floor(Math.random()*messages.length)];
+  yesSize+=0.05;
+  yesBtn.style.transform=`scale(${yesSize})`;
+}
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('touchstart', e=>{e.preventDefault(); moveNoButton();});
+
+// YES button click - romantic scene
+yesBtn.addEventListener('click',()=>{
+  proposalScreen.classList.add('hidden');
+  document.body.style.background='linear-gradient(135deg,#ffe3e3,#ffb6c1)';
+  romanticScreen.classList.remove('hidden');
+  setTimeout(()=>romanticScreen.style.opacity='1',100);
+  typeText("I love you adhuuu ❤️",romanticText,100);
+  burstHeartsAndConfetti(70);
+});
+
+// Typing effect
+function typeText(text,element,speed){let i=0;const interval=setInterval(()=>{element.innerText+=text.charAt(i);i++;if(i>=text.length)clearInterval(interval);},speed);}
+
+// Heart & confetti burst
+function burstHeartsAndConfetti(count=50){
+  for(let i=0;i<count;i++){
+    const b=document.createElement('div');b.className='burst';b.style.color=Math.random()>0.5?'#ff69b4':'#ff1493';
+    b.style.fontSize=(Math.random()*2+1)+'em';
+    b.innerText=Math.random()>0.5?'💖':'🎉';
+    b.style.transform=`translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(b);
+    const dx=(Math.random()-0.5)*800;const dy=(Math.random()-0.5)*800;
+    b.animate([{transform:`translate(-50%,-50%)`,opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:1800,easing:'ease-out'});
+    setTimeout(()=>b.remove(),1800);
+  }
+}
+</script>
+</body>
+</html>
